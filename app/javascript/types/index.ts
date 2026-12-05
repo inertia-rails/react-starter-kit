@@ -43,3 +43,14 @@ export interface Session {
   ip_address: string
   created_at: string
 }
+
+// Props of each page, named after the controller action that renders it
+
+export interface SettingsSessionsIndex {
+  sessions: Session[]
+}
+
+export interface IdentityPasswordResetsEdit {
+  sid: string
+  email: string
+}

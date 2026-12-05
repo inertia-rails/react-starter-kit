@@ -62,7 +62,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 variant="ghost"
                 asChild
                 className={cn("w-full justify-start", {
-                  "bg-muted": url === item.href,
+                  "bg-muted": url.startsWith(item.href),
                 })}
               >
                 <Link href={item.href}>
