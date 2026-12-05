@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
+  include HasTeams
+
   has_secure_password
 
   generates_token_for :email_verification, expires_in: 2.days do

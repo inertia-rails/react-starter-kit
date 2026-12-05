@@ -1,5 +1,6 @@
 import { Form, Head } from "@inertiajs/react"
 
+import TeamInvitationAlert from "@/components/team-invitation-alert"
 import TextLink from "@/components/text-link"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,8 +13,9 @@ import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import AuthLayout from "@/layouts/auth-layout"
 import { sessions, users } from "@/routes"
+import type { UsersNew } from "@/types"
 
-export default function Register() {
+export default function Register({ team_invitation }: UsersNew) {
   return (
     <AuthLayout
       title="Create an account"
@@ -28,6 +30,13 @@ export default function Register() {
       >
         {({ processing, errors }) => (
           <>
+            {team_invitation && (
+              <TeamInvitationAlert
+                invitation={team_invitation}
+                action="Register"
+              />
+            )}
+
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="name">Name</FieldLabel>
@@ -107,7 +116,12 @@ export default function Register() {
 
             <div className="text-muted-foreground text-center text-sm">
               Already have an account?{" "}
-              <TextLink href={sessions.new()} tabIndex={6}>
+              <TextLink
+                href={sessions.new({
+                  query: { invitation: team_invitation?.code },
+                })}
+                tabIndex={6}
+              >
                 Log in
               </TextLink>
             </div>

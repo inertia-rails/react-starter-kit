@@ -37,11 +37,14 @@ gem "thruster", require: false
 gem "rails_vite" # Vite integration [https://github.com/skryukov/rails_vite]
 
 # The Rails adapter for Inertia.js [https://inertia-rails.dev]
-gem "inertia_rails", "~> 3.23"
+gem "inertia_rails", "~> 3.24"
 
 # An authentication system generator for Rails applications
 # we leave gem here to watch for security updates
 gem "authentication-zero"
+
+# Authorization framework for Ruby and Rails applications [https://actionpolicy.evilmartians.io]
+gem "action_policy"
 
 # Brings Rails named routes to javascript
 gem "typelizer"

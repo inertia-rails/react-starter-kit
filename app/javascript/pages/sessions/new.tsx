@@ -1,5 +1,6 @@
 import { Form, Head } from "@inertiajs/react"
 
+import TeamInvitationAlert from "@/components/team-invitation-alert"
 import TextLink from "@/components/text-link"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,14 +13,20 @@ import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import AuthLayout from "@/layouts/auth-layout"
 import { identityPasswordResets, sessions, users } from "@/routes"
+import type { SessionsNew } from "@/types"
 
-export default function Login() {
+export default function Login({ team_invitation }: SessionsNew) {
   return (
     <AuthLayout
       title="Log in to your account"
       description="Enter your email and password below to log in"
     >
       <Head title="Log in" />
+
+      {team_invitation && (
+        <TeamInvitationAlert invitation={team_invitation} action="Log in" />
+      )}
+
       <Form
         action={sessions.create()}
         resetOnSuccess={["password"]}
@@ -83,7 +90,12 @@ export default function Login() {
 
             <div className="text-muted-foreground text-center text-sm">
               Don&apos;t have an account?{" "}
-              <TextLink href={users.new()} tabIndex={5}>
+              <TextLink
+                href={users.new({
+                  query: { invitation: team_invitation?.code },
+                })}
+                tabIndex={5}
+              >
                 Sign up
               </TextLink>
             </div>
