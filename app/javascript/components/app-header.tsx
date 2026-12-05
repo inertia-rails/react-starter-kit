@@ -3,6 +3,7 @@ import { BookOpen, Folder, LayoutGrid, Menu, Search } from "lucide-react"
 
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Icon } from "@/components/icon"
+import { TeamSwitcher } from "@/components/team-switcher"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -31,20 +32,12 @@ import {
 } from "@/components/ui/tooltip"
 import { UserMenuContent } from "@/components/user-menu-content"
 import { useInitials } from "@/hooks/use-initials"
+import { dashboardRoute } from "@/lib/dashboard-route"
 import { cn } from "@/lib/utils"
-import { dashboard } from "@/routes"
 import type { BreadcrumbItem, NavItem } from "@/types"
 
 import AppLogo from "./app-logo"
 import AppLogoIcon from "./app-logo-icon"
-
-const mainNavItems: NavItem[] = [
-  {
-    title: "Dashboard",
-    href: dashboard.index().url,
-    icon: LayoutGrid,
-  },
-]
 
 const rightNavItems: NavItem[] = [
   {
@@ -68,8 +61,17 @@ interface AppHeaderProps {
 
 export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
   const page = usePage()
-  const { auth } = page.props
+  const { auth, current_team } = page.props
   const getInitials = useInitials()
+
+  const mainNavItems: NavItem[] = [
+    {
+      title: "Dashboard",
+      href: dashboardRoute(current_team).url,
+      icon: LayoutGrid,
+    },
+  ]
+
   return (
     <>
       <div className="border-sidebar-border/80 border-b">
@@ -134,8 +136,7 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
           </div>
 
           <Link
-            href={dashboard.index()}
-            prefetch
+            href={dashboardRoute(current_team)}
             className="flex items-center space-x-2"
           >
             <AppLogo />
@@ -224,6 +225,8 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
                 <UserMenuContent auth={auth} />
               </DropdownMenuContent>
             </DropdownMenu>
+
+            <TeamSwitcher inHeader />
           </div>
         </div>
       </div>

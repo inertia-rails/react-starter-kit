@@ -5,10 +5,12 @@ class UsersController < InertiaController
   before_action :require_no_authentication, only: %i[new create]
 
   rate_limit to: 10, within: 3.minutes, only: :create,
-    with: -> { redirect_to sign_up_path, alert: "Too many attempts. Try again later" }
+    with: -> { redirect_back_or_to sign_up_path, allow_other_host: false, alert: "Too many attempts. Try again later" }
 
   def new
     @user = User.new
+
+    render inertia: { team_invitation: team_invitation }
   end
 
   def create
@@ -21,14 +23,16 @@ class UsersController < InertiaController
       send_email_verification
       redirect_to dashboard_path, notice: "Welcome! You have signed up successfully"
     else
-      redirect_to sign_up_path, inertia: { errors: @user.errors }
+      redirect_back_or_to sign_up_path, allow_other_host: false, inertia: { errors: @user.errors }
     end
   end
 
   def destroy
     user = Current.user
     if user.authenticate(params[:password_challenge] || "")
-      user.destroy!
+      unless user.destroy
+        return redirect_to settings_teams_path, alert: user.errors.full_messages.to_sentence
+      end
       Current.session = nil
       redirect_to root_path, notice: "Your account has been deleted", inertia: { clear_history: true }
     else
